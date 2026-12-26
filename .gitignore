@@ -1,0 +1,11 @@
+node_modules/
+cucumber-report/
+cypress/cucumber-json/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+cypress/logs/
+.idea/
+.DS_Store
+*.log
+.env

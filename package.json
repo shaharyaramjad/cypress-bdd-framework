@@ -1,0 +1,27 @@
+{
+  "name": "cypress-bdd-framework",
+  "version": "1.0.0",
+  "description": "Cypress + Cucumber (BDD) framework with page objects, data-driven tests and a module-wise runner.",
+  "license": "MIT",
+  "scripts": {
+    "open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:headed": "cypress run --headed --browser chrome",
+    "run-dev": "cypress run --env configFile=dev",
+    "run-qa": "cypress run --env configFile=qa",
+    "runModule": "node ./RunTestCaseModuleWise.js",
+    "cy:Login": "node ./RunTestCaseModuleWise.js Login",
+    "cy:Inventory": "node ./RunTestCaseModuleWise.js Inventory",
+    "cy:report": "node ./cypress/report.js"
+  },
+  "devDependencies": {
+    "cypress": "^13.7.0",
+    "cypress-cucumber-preprocessor": "^4.3.1",
+    "multiple-cucumber-html-reporter": "^1.18.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": false,
+    "stepDefinitions": "cypress/e2e/UISteps",
+    "cucumberJson": { "generate": true, "outputFolder": "cypress/cucumber-json" }
+  }
+}

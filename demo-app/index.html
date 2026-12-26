@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Demo Back Office</title>
+<style>body{font-family:sans-serif;max-width:480px;margin:40px auto}input,button{margin:4px 0;padding:6px}</style></head>
+<body>
+  <form id="login">
+    <h1>Sign in</h1>
+    <input data-test="username" placeholder="Username">
+    <input data-test="password" type="password" placeholder="Password">
+    <button data-test="login">Sign in</button>
+    <p data-test="error"></p>
+  </form>
+  <section id="inventory" hidden>
+    <h1>Inventory</h1>
+    <form id="add">
+      <input data-test="item-name" placeholder="Item name">
+      <input data-test="item-qty" type="number" min="1" placeholder="Quantity">
+      <button data-test="add-item">Add item</button>
+    </form>
+    <ul data-test="items"></ul>
+  </section>
+  <script>
+    const $ = (name) => document.querySelector(`[data-test="${name}"]`);
+    document.getElementById('login').onsubmit = (e) => {
+      e.preventDefault();
+      const ok = $('username').value === 'demo_user' && $('password').value === 'demo_pass';
+      $('error').textContent = ok ? '' : 'Invalid username or password';
+      if (ok) { e.target.hidden = true; document.getElementById('inventory').hidden = false; }
+    };
+    document.getElementById('add').onsubmit = (e) => {
+      e.preventDefault();
+      const name = $('item-name').value.trim();
+      const qty = Number($('item-qty').value);
+      if (!name || qty < 1) return;
+      const li = document.createElement('li');
+      li.textContent = `${name} x ${qty}`;
+      $('items').appendChild(li);
+      e.target.reset();
+    };
+  </script>
+</body>
+</html>
